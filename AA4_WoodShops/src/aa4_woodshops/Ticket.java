@@ -18,6 +18,7 @@ public class Ticket {
         this.cliente = cliente;
         this.lineas = lineas;
 
+
     }
 
     public int getNumeroTicket() {

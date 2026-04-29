@@ -1,6 +1,8 @@
 package aa4_woodshops;
 
-public class TicketLineas {
+import java.time.LocalDate;
+
+public class TicketLineas{
     public Producto producto;
     public int cantidadProducto;
     public double subTotal;

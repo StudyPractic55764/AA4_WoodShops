@@ -61,24 +61,10 @@ public class Tienda {
         return resultado;
     }
 
+
+
     public void anadirTicket(Ticket t) {
         tickets.add(t);
         System.out.println("Se ha añadido un nuevo tickets a la tienda.");
     }
-/***
- public List<Ticket> listarTickets(LocalDate fechaInicio, LocalDate fechaFin) {
- List<Ticket> resultado = new ArrayList<>();
-
- if (fechaInicio == null | fechaFin == null){
- System.out.println("Error: Introduzca ambas fechas");
- return resultado;
- }
- for(Ticket t : tickets) {
- LocalDate fecha = tickets().getFecha();
- resultado.add(t);
- }
- return resultado;
- }
-
- ***/
 }

@@ -48,13 +48,20 @@ public class AA4_WoodShops {
 
         do {
             System.out.println("\n");
-            System.out.println("-------------WOODSHOP MENÚ-------------");
             System.out.println("----------------------------------------");
+            System.out.println("|            WOODSHOP MENÚ              |");
+            System.out.println("----------------------------------------");
+            System.out.println("\n");
+            System.out.println("-----------------------------------------");
+            System.out.println("|            Menú Productos              |");
+            System.out.println("-----------------------------------------");
             System.out.println("1. Cargar datos iniciales");
             System.out.println("2. Añadir nuevo producto en tienda");
             System.out.println("3. Listar productos de una tienda");
             System.out.println("4. Mostrar Stock de producto por código");
-            System.out.println("------------------------------------------");
+            System.out.println("----------------------------------------");
+            System.out.println("|       Menú Clientes y Tickets        |");
+            System.out.println("----------------------------------------");
             System.out.println("5. Añadir nuevo cliente");
             System.out.println("6. Listar clientes");
             System.out.println("7. Añadir ticket en tienda");
@@ -445,6 +452,7 @@ public class AA4_WoodShops {
 
     public void anadirNuevoCliente() {
 
+        System.out.println("\n");
         System.out.print("Introduce el nif del cliente nuevo: ");
         String nif = scanner.nextLine();
 
@@ -528,7 +536,9 @@ public class AA4_WoodShops {
         String confirmacion = scanner.nextLine();
 
         if (confirmacion.equals("s") || confirmacion.equals("S")) {
-            System.out.println("----LISTA DE CLIENTES WOODSHOP----");
+            System.out.println("----------------------------------");
+            System.out.println("|   LISTA DE CLIENTES WOODSHOP   |");
+            System.out.println("----------------------------------");
 
             if (clientes.isEmpty()) {
                 System.out.println("No hay clientes registrados.");
@@ -601,9 +611,12 @@ public class AA4_WoodShops {
             productoSeleccionado.setStock(productoSeleccionado.getStock() - cantidadElegida);
 
             System.out.println("Producto añadido al ticket");
+            System.out.println("Producto: " + productoSeleccionado.getDescripcion());
+            System.out.println("Precio/unidad: " + productoSeleccionado.getPrecioVenta());
             System.out.println("Subtotal: " + precioTotal + "€");
             totalFinal += precioTotal;
-            System.out.println("Total: " + totalFinal + "€");
+            System.out.println("Total Ticket: " + totalFinal + "€");
+            System.out.println("\n");
 
 
 
@@ -621,8 +634,10 @@ public class AA4_WoodShops {
         } else {
             System.out.println("Cliente: No registrado");
         }
-        System.out.println("---------------------------");
-        System.out.println("PRODUCTOS:");
+        System.out.println("-------------------");
+        System.out.println("|    PRODUCTOS:   |");
+        System.out.println("-------------------");
+
         for(int i=0; i < lineas.size(); i++) {
             System.out.println("-" + lineas.get(i).getProducto().getDescripcion() + " | Precio: " +lineas.get(i).getProducto().getPrecioVenta() + "€ | Cantidad: " + lineas.get(i).getCantidadProducto() + " | Subtotal: " + lineas.get(i).getProducto().getPrecioVenta()*lineas.get(i).getCantidadProducto() + "€");
         }
@@ -661,6 +676,7 @@ public class AA4_WoodShops {
         }
 
         Tienda tiendaElegida = tiendas.get(numeroTienda);
+        int ticketsFiltrados = 0;
 
         if (tiendaElegida.getTickets().isEmpty()) {
             System.out.println("No hay tickets en esta tienda");
@@ -676,17 +692,19 @@ public class AA4_WoodShops {
         LocalDate fecha2 = LocalDate.parse(fechaFin, DateTimeFormatter.ofPattern("dd/MM/yyyy"));
 
         System.out.println("Tickets filtrados por fechas:");
-
+        System.out.println("----------------------------");
         for (int i = 0; i < tiendaElegida.getTickets().size(); i++) {
             if (tiendaElegida.getTickets().get(i).getFecha().isBefore(fecha1) || tiendaElegida.getTickets().get(i).getFecha().isAfter(fecha2)) {
+                System.out.println("No hay tickets entre las fechas seleccionadas");
+                System.out.println("----------------------------");
                 continue;
             } else {
-                System.out.print("Nº Ticket: " + tiendaElegida.getTickets().get(i).numeroTicket + " | " +
-                        "Fecha: " + tiendaElegida.getTickets().get(i).fecha + " | ");
+                System.out.print("Nº Ticket: " + tiendaElegida.getTickets().get(i).getNumeroTicket() + " | " +
+                        "Fecha: " + tiendaElegida.getTickets().get(i).getFecha() + " | ");
                 if (tiendaElegida.getTickets().get(i).getCliente() == null) {
                     System.out.print("Cliente: Anónimo");
                 } else {
-                    System.out.print("Cliente: " + tiendaElegida.getTickets().get(i).cliente.getNombre());
+                    System.out.print("Cliente: " + tiendaElegida.getTickets().get(i).getCliente().getNombre());
                 }
 
                 if (tiendaElegida.getTickets().get(i).getCliente() instanceof ClienteProfesional) {
