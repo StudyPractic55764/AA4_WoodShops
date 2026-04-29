@@ -86,6 +86,12 @@ public class AA4_WoodShops {
                 case 7:
                     anadirTicketTienda();
                     break;
+                case 8:
+                    filtrarTickets();
+
+                case 9:
+                    System.out.println("Gracias por confiar en WoodShop!!");
+                    break;
 
                 default:
                     System.out.println("Opción no válida");
@@ -524,25 +530,28 @@ public class AA4_WoodShops {
         }
 
 //Listamos todos los productos disponibles en la tienda que hemos elegido dentro de un bucle while en caso de querer introducir multiples productos
+
+            System.out.println("Lista de productos en la tienda " + tiendaElegida.getNombre() + ": ");
+
+            List<Producto> productosTienda = tiendaElegida.getProductos();
+
+            if (productosTienda.isEmpty()) {
+                System.out.println("No hay productos disponibles en esta tienda.");
+                return;
+            }
+
+            List<TicketLineas> lineas = new ArrayList<>();
+            double totalFinal = 0;
+
+//Creamos un bucle para introducir multiples productos en el ticket
         while(true) {
-        System.out.println("Lista de productos en la tienda " + tiendaElegida.getNombre() + ": ");
-
-        List<Producto> productosTienda = tiendaElegida.getProductos();
-
-        if (productosTienda.isEmpty()) {
-            System.out.println("No hay productos disponibles en esta tienda.");
-            return;
-        }
+            for (int i = 0; i < productosTienda.size(); i++) {
+                Producto p = productosTienda.get(i);
+                System.out.println((i + 1) + ". Producto: " + p.getDescripcion() + " | Stock Disponible: " + p.getStock() + " | Precio por unidad: " + p.getPrecioVenta());
+            }
 
 
-        for (int i = 0; i < productosTienda.size(); i++) {
-            Producto p = productosTienda.get(i);
-            System.out.println((i + 1) + ". Producto: " + p.getDescripcion() + " | Stock Disponible: " + p.getStock() + " | Precio por unidad: " + p.getPrecioVenta());
-        }
-        System.out.println("Seleccione el producto que quiera incluir en el ticket: (Pulse 0 para finalizar y calcular precio final)");
-
-        List<TicketLineas> lineas = new ArrayList<>();
-        double totalFinal = 0;
+            System.out.println("Seleccione el producto que quiera incluir en el ticket: (Pulse 0 para finalizar y calcular precio final)");
 
             int seleccion = scanner.nextInt();
 
@@ -568,37 +577,49 @@ public class AA4_WoodShops {
 
             double precioTotal = productoSeleccionado.getPrecioVenta() * cantidadElegida;
 
-
-            //Actualizamos la cantidad de Stock de esta tienda
+//Actualizamos la cantidad de Stock de esta tienda
             productoSeleccionado.setStock(productoSeleccionado.getStock() - cantidadElegida);
 
-                        System.out.println("Producto añadido al ticket");
+            System.out.println("Producto añadido al ticket");
             System.out.println("Subtotal: " + precioTotal + "€");
+            totalFinal += precioTotal;
             System.out.println("Total: " + totalFinal + "€");
 
-//Aplicamos el descuento si el cliente es del tipo Profesional
-            if (clienteNuevo instanceof ClienteProfesional) {
-                double descuentoCliente = ((ClienteProfesional) clienteNuevo).getDescuento();
-                double descuentoAplicado = totalFinal * (descuentoCliente / 100);
-                totalFinal = totalFinal - descuentoAplicado;
-                System.out.println("Se ha aplicado un descuento del " + descuentoCliente + "%");
-                System.out.println("Precio con descuento: " + totalFinal + "€");
 
-                TicketLineas linea = new TicketLineas(productoSeleccionado, cantidadElegida, (float) totalFinal);
-                lineas.add(linea);
-                totalFinal += precioTotal;
-            }
 
-            Ticket ticketNuevo = new Ticket(numeroTicket, fecha, clienteNuevo, lineas);
-            tiendaElegida.anadirTicket(ticketNuevo);
-            System.out.println("TICKET CREADO CON ÉXITO!");
-            System.out.println("Número de ticket: " + numeroTicket);
-            System.out.println(("Fecha de compra: " + fecha));
-            System.out.println("Cliente: " + clienteNuevo);
-            System.out.println("---------------------------");
-            System.out.println("PRODUCTOS:");
+            TicketLineas linea = new TicketLineas(productoSeleccionado, cantidadElegida, (float) totalFinal);
+            lineas.add(linea);
+            totalFinal += precioTotal;
 
         }
+
+        System.out.println("TICKET CREADO CON ÉXITO!");
+        System.out.println("Número de ticket: " + numeroTicket);
+        System.out.println(("Fecha de compra: " + fecha));
+        System.out.println("Cliente: " + clienteNuevo.getNombre());
+        System.out.println("---------------------------");
+        //crear bucle para un ticket
+        System.out.println("PRODUCTOS:");
+        for(int i=0; i < lineas.size(); i++) {
+
+            System.out.println("-" + lineas.get(i).getProducto().getDescripcion() + " | Precio: " +lineas.get(i).getProducto().getPrecioVenta() + "€ | Cantidad: " + lineas.get(i).getCantidadProducto() + " | Subtotal: " + lineas.get(i).getProducto().getPrecioVenta()*lineas.get(i).getCantidadProducto());
+        }
+
+//Aplicamos el descuento si el cliente es del tipo Profesional
+        if (clienteNuevo instanceof ClienteProfesional) {
+            double descuentoCliente = ((ClienteProfesional) clienteNuevo).getDescuento();
+            double descuentoAplicado = totalFinal * (descuentoCliente / 100);
+            totalFinal = totalFinal - descuentoAplicado;
+            System.out.println("Se ha aplicado un descuento del " + descuentoCliente + "%");
+            System.out.println("Precio con descuento: " + totalFinal + "€");
+        }
+
+        Ticket ticketNuevo = new Ticket(numeroTicket, fecha, clienteNuevo, lineas);
+        tiendaElegida.anadirTicket(ticketNuevo);
+    }
+
+    public void filtrarTickets() {
+
     }
 
 
