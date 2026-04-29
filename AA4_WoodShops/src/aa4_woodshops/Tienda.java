@@ -43,7 +43,7 @@ public class Tienda {
     public void anadirProducto(Producto p){
         if (p != null) {
             productos.add(p);
-            System.out.println("Se ha añadido el producto con el código" + p.getCodigo() + ".");
+            System.out.println("Se ha añadido el producto con el código " + p.getCodigo() + ".");
         } else {
             System.out.println("Este producto no es válido");
         }
