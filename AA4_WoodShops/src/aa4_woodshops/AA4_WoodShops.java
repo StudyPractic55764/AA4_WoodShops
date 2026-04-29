@@ -607,7 +607,7 @@ public class AA4_WoodShops {
 
 
 
-            TicketLineas linea = new TicketLineas(productoSeleccionado, cantidadElegida, (float) totalFinal);
+            TicketLineas linea = new TicketLineas(productoSeleccionado, cantidadElegida, (float) precioTotal );
             lineas.add(linea);
 
 
@@ -653,7 +653,7 @@ public class AA4_WoodShops {
 
         System.out.print("Seleccione el número de la tienda:");
         int numeroTienda = scanner.nextInt() - 1;
-        scanner.nextLine(); //Limpiamos el buffer para futuras elecciones.
+        scanner.nextLine();
 
         if (numeroTienda < 0 || numeroTienda >= tiendas.size()) {
             System.out.println("Tienda no disponible");
@@ -661,6 +661,11 @@ public class AA4_WoodShops {
         }
 
         Tienda tiendaElegida = tiendas.get(numeroTienda);
+
+        if (tiendaElegida.getTickets().isEmpty()) {
+            System.out.println("No hay tickets en esta tienda");
+            return;
+        }
 
         System.out.print("Elige fecha de inicio: ");
         String fechaInicio = scanner.nextLine();
@@ -672,17 +677,38 @@ public class AA4_WoodShops {
 
         System.out.println("Tickets filtrados por fechas:");
 
-        for (int i =0; i < tiendaElegida.getTickets().size(); i++) {
+        for (int i = 0; i < tiendaElegida.getTickets().size(); i++) {
             if (tiendaElegida.getTickets().get(i).getFecha().isBefore(fecha1) || tiendaElegida.getTickets().get(i).getFecha().isAfter(fecha2)) {
                 continue;
             } else {
-                System.out.println("");
+                System.out.print("Nº Ticket: " + tiendaElegida.getTickets().get(i).numeroTicket + " | " +
+                        "Fecha: " + tiendaElegida.getTickets().get(i).fecha + " | ");
+                if (tiendaElegida.getTickets().get(i).getCliente() == null) {
+                    System.out.print("Cliente: Anónimo");
+                } else {
+                    System.out.print("Cliente: " + tiendaElegida.getTickets().get(i).cliente.getNombre());
+                }
+
+                if (tiendaElegida.getTickets().get(i).getCliente() instanceof ClienteProfesional) {
+
+                    System.out.print(" | Descuento:" + ((ClienteProfesional) tiendaElegida.getTickets().get(i).getCliente()).getDescuento() + "% ");
+                } else {
+                    System.out.print(" | Descuento: 0%");
+                }
+//Calculamos el total de los tickets
+                double precioTicket = 0;
+                for (int t = 0; t < tiendaElegida.getTickets().get(i).getLineas().size(); t++) {
+                    precioTicket += tiendaElegida.getTickets().get(i).getLineas().get(t).getSubTotal();
+                }
+                if (tiendaElegida.getTickets().get(i).getCliente() instanceof ClienteProfesional) {
+                    double descuento = ((ClienteProfesional) tiendaElegida.getTickets().get(i).getCliente()).getDescuento();
+                    precioTicket = precioTicket * (1 - descuento / 100);
+                    precioTicket = Math.ceil(precioTicket * 100) / 100;
+                }
+                System.out.println(" | Precio Total: " + String.format("%.2f", precioTicket) + "€");
             }
         }
-
-
     }
-
 
     public static void main(String[] args) {
         AA4_WoodShops woodShops = new AA4_WoodShops();

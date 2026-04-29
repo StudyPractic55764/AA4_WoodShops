@@ -27,6 +27,12 @@ public class TicketLineas {
         this.cantidadProducto = cantidadProducto;
     }
 
+    public double getSubTotal() {
+        return subTotal;
+    }
 
+    public void setSubTotal(double subTotal) {
+        this.subTotal = subTotal;
+    }
 }
 
